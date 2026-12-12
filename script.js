@@ -80,19 +80,19 @@
 // document.addEventListener('click', addStamp);
 
 
-const topics = document.querySelectorAll('.item');
-const pieces = document.querySelector('#pieces');
+// const topics = document.querySelectorAll('.content');
+// const pieces = document.querySelector('#pieces');
 
-topics.forEach(topic => {
-    topic.addEventListener('mouseover', function() {
-        pieces.src = this.dataset.image;
-        pieces.style.display = 'block';
-    });
+// topics.forEach(topic => {
+//     topic.addEventListener('mouseover', function() {
+//         pieces.src = this.dataset.image;
+//         pieces.style.display = 'block';
+//     });
 
-    topic.addEventListener('mouseout', function() {
-        pieces.style.display = 'none';
-    });
-});
+//     topic.addEventListener('mouseout', function() {
+//         pieces.style.display = 'none';
+//     });
+// });
 
 
 function showTime() {
@@ -118,40 +118,64 @@ function checkTime(i) {
 
 
 
-const clock = document.getElementById('clock');
+// const clock = document.getElementById('clock');
 
 
-function addEl(ourRotation, label) {
+// function addEl(ourRotation, label) {
 
-    const ticks = document.createElement('div');
+//     const ticks = document.createElement('div');
 
-    ticks.style.position = 'absolute';
-    ticks.style.margin = '0';
-    ticks.style.left = '50%';
-    ticks.style.top = '50%';
+//     ticks.style.position = 'absolute';
+//     ticks.style.margin = '0';
+//     ticks.style.left = '50%';
+//     ticks.style.top = '50%';
 
-    ticks.style.width = '50px';
-    ticks.style.height = '1px';
-    ticks.style.opacity = '20%';
-    ticks.style.backgroundColor = 'blue';
-    ticks.style.transform = `translate(-50%, -50%) rotate(${ourRotation}deg) translate(400px)`;
-
-
-    clock.append(ticks);
+//     ticks.style.width = '50px';
+//     ticks.style.height = '1px';
+//     ticks.style.opacity = '20%';
+//     ticks.style.backgroundColor = 'blue';
+//     ticks.style.transform = `translate(-50%, -50%) rotate(${ourRotation}deg) translate(400px)`;
 
 
-}
+//     clock.append(ticks);
 
 
-for (let i = 0; i < 24; i = i + 1) {
-
-    addEl (i * 360/24);
-
-}
+// }
 
 
+// for (let i = 0; i < 24; i = i + 1) {
+
+//     addEl (i * 360/24);
+
+// }
 
 
+
+const topics = document.querySelectorAll('.content');
+const img = document.querySelector('img#pieces');
+const video = document.querySelector('video#pieces');
+
+topics.forEach(topic => {
+    topic.addEventListener('mouseover', function() {
+        const file = this.dataset.image;
+        if (!file) return; // your first block has no data-image
+
+        if (file.endsWith('.mp4') || file.endsWith('.mov')) {
+            if (video.getAttribute('src') !== file) video.src = file;
+            video.style.display = 'block';
+            video.play();
+        } else {
+            img.src = file;
+            img.style.display = 'block';
+        }
+    });
+
+    topic.addEventListener('mouseout', function() {
+        img.style.display = 'none';
+        video.style.display = 'none';
+        video.pause();
+    });
+});
 
 
 
