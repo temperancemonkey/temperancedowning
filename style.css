@@ -46,6 +46,11 @@ video#pieces{
   height: auto;
 }
 
+video#pieces:nth-child(2){
+  width: 50%;
+  height: auto;
+} 
+
 
 
 
