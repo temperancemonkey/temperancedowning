@@ -41,6 +41,11 @@ a{
   z-index: -5;
 }
 
+#pieces:nth-child(9){
+  width: 50%;
+  height: auto;
+}
+
 video#pieces{
   width: 30%;
   height: auto;
