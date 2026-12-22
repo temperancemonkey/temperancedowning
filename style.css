@@ -3,21 +3,35 @@ body{
   flex-direction: column;
   margin: 0;
   min-height: 100vh;
-  /* color: #001aff; */
   color: white;
   background-color: black;
-
-  overflow: hidden;
-  justify-content: center;
+  overflow-x: hidden;
   align-items: center;
+  text-align: center;
 
   font-family: "Schibsted Grotesk", sans-serif;
   font-style: normal;
 }
 
+@font-face {
+  font-family: "Wares";
+  src:
+    url("hardware-Regular.otf") format("woff2"),
+    url("hardware-Regular.otf") format("woff");
+  /* font-weight: 400; */
+  font-style: normal;
+  font-display: swap;
+}
+
+.item{
+  margin: 20px;
+  padding: 20px;
+}
+
 a{
   color: white;
 }
+
 
 .info{
   position: fixed;
@@ -32,29 +46,29 @@ a{
   margin: 0;
 }
 
-#pieces{
+/* .pieces{
   box-sizing: border-box;
   margin-left: 0;
   position: fixed;
   width: 100vw;
   height: auto;
   z-index: -5;
-}
+} */
 
-#pieces:nth-child(9){
-  width: 50%;
+img{
+  width: 70%;
   height: auto;
 }
 
-video#pieces{
-  width: 30%;
+video.pieces{
+  width: 70%;
   height: auto;
 }
 
-video#pieces:nth-child(2){
-  width: 50%;
+video.pieces#motion{
+  width: 20%;
   height: auto;
-} 
+}
 
 
 
