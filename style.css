@@ -47,6 +47,10 @@ html{
   scroll-snap-type: y mandatory;
 }
 
+.italics{
+  font-style: italic;
+}
+
 .container img,
 .container video{
   display: block;
