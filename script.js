@@ -95,24 +95,24 @@
 // });
 
 
-function showTime() {
+// function showTime() {
 
-    const today = new Date();
-    let h = today.getHours();
-    let m = today.getMinutes();
-    let s = today.getSeconds();
-    m = checkTime(m);
-    s = checkTime(s);
+//     const today = new Date();
+//     let h = today.getHours();
+//     let m = today.getMinutes();
+//     let s = today.getSeconds();
+//     m = checkTime(m);
+//     s = checkTime(s);
 
-    document.getElementById('time').innerHTML = h + ":" + m + ":" + s;
-    setTimeout(showTime, 1000);
+//     document.getElementById('time').innerHTML = h + ":" + m + ":" + s;
+//     setTimeout(showTime, 1000);
 
-}
+// }
 
-function checkTime(i) {
-    if (i < 10) {i = "0" + i};
-    return i;
-}
+// function checkTime(i) {
+//     if (i < 10) {i = "0" + i};
+//     return i;
+// }
 
 // TICKS
 
@@ -151,37 +151,82 @@ function checkTime(i) {
 
 
 
-const topics = document.querySelectorAll('.content');
-const img = document.querySelector('img#pieces');
-const video = document.querySelector('video#pieces');
+// const topics = document.querySelectorAll('.content');
+// const img = document.querySelector('img#pieces');
+// const video = document.querySelector('video#pieces');
 
-topics.forEach(topic => {
-    topic.addEventListener('mouseover', function() {
-        const file = this.dataset.image;
-        if (!file) return; // your first block has no data-image
+// topics.forEach(topic => {
+//     topic.addEventListener('mouseover', function() {
+//         const file = this.dataset.image;
+//         if (!file) return; // your first block has no data-image
 
-        if (file.endsWith('.mp4') || file.endsWith('.mov')) {
-            if (video.getAttribute('src') !== file) video.src = file;
-            video.style.display = 'block';
-            video.play();
-        } else {
-            img.src = file;
-            img.style.display = 'block';
-        }
+//         if (file.endsWith('.mp4') || file.endsWith('.mov')) {
+//             if (video.getAttribute('src') !== file) video.src = file;
+//             video.style.display = 'block';
+//             video.play();
+//         } else {
+//             img.src = file;
+//             img.style.display = 'block';
+//         }
+//     });
+
+//     topic.addEventListener('mouseout', function() {
+//         img.style.display = 'none';
+//         video.style.display = 'none';
+//         video.pause();
+//     });
+// });
+
+// const galleries = {
+//     // makes 1.jpg through 10.jpg
+//     gallery: Array.from({ length: 5 }, (_, i) => `assets/gallery/${i + 1}.png`),
+//     rtl: ['assets/rtl/1.mov, 2.mov, 3.jpg, 4.gif'],
+//     final: Array.from({ length: 8 }, (_, i) => `assets/photos/final/${i + 1}.jpg`)
+// };
+
+// const topics = document.querySelectorAll('.item');
+// const pieces = document.querySelector('#pieces');
+// let current = null;
+
+// topics.forEach(topic => {
+//     topic.addEventListener('click', function() {
+//         const name = this.dataset.gallery;
+//         if (!name) return;
+
+//         pieces.innerHTML = '';
+
+//         // clicking the open title again closes it
+//         if (current === name) {
+//             current = null;
+//             return;
+//         }
+//         current = name;
+
+//         galleries[name].forEach(path => {
+//             const img = document.createElement('img');
+//             img.src = path;
+//             pieces.appendChild(img);
+//         });
+//         pieces.scrollTop = 0;
+//     });
+// });
+
+
+
+const titles = document.querySelectorAll('.title');
+const media = document.querySelectorAll('[data-project]');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+
+    titles.forEach((title) => {
+      title.classList.toggle('active', title.id === entry.target.dataset.project);
     });
+  });
+}, { threshold: 0.6 }); // fires when 60% of an item is visible
 
-    topic.addEventListener('mouseout', function() {
-        img.style.display = 'none';
-        video.style.display = 'none';
-        video.pause();
-    });
-});
-
-
-
-
-
-
+media.forEach((item) => observer.observe(item));
 
 
 

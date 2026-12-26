@@ -1,71 +1,65 @@
 body{
-  display: flex;
-  flex-direction: column;
   margin: 0;
+  padding: 0;
   min-height: 100vh;
-  color: white;
-  background-color: black;
-  overflow-x: hidden;
-  align-items: center;
-  text-align: center;
-
   font-family: "Schibsted Grotesk", sans-serif;
-  font-style: normal;
-}
 
-@font-face {
-  font-family: "Wares";
-  src:
-    url("hardware-Regular.otf") format("woff2"),
-    url("hardware-Regular.otf") format("woff");
-  /* font-weight: 400; */
-  font-style: normal;
-  font-display: swap;
+  font-size: 10px;
 }
 
 a{
-  color: white;
+  color: black;
 }
-
 
 .info{
   position: fixed;
-  align-self: flex-start;
-  z-index: 1;
-  user-select: none;
-  font-size: 1.5vw;
-  left: 30px;
-}
-
-.gd{
-  margin: 0;
-}
-
-/* .pieces{
+  left: 0;
+  right: 0;
+  height: 15vh;
+  padding: 10px;
   box-sizing: border-box;
-  margin-left: 0;
-  position: fixed;
-  width: 100vw;
-  height: auto;
-  z-index: -5;
-} */
-
-img{
-  width: 70%;
-  height: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
 }
 
-video.pieces{
-  width: 70%;
-  height: auto;
+.contact{
+  text-align: right;
 }
 
-video.pieces#motion{
-  width: 20%;
-  height: auto;
+.title{
+  text-decoration: underline;
+  color: black;
 }
 
+.container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 
+  /* margin: 20px; */
+  gap: 50px;
+}
 
+html{
+  scroll-snap-type: y mandatory;
+}
 
+.container img,
+.container video{
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh; /* better on mobile, where toolbars resize the screen */
+  box-sizing: border-box;
+  padding: 20px 20px; /* top space for your fixed .info bar */
+  object-fit: contain;     /* fit without stretching or cropping */
 
+  scroll-snap-align: start;
+  scroll-snap-stop: always; /* don't skip past items on a fast swipe */
+}
+
+.title.active{
+  color: deeppink;
+}
