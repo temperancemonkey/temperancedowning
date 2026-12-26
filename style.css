@@ -5,6 +5,7 @@ body{
   font-family: "Schibsted Grotesk", sans-serif;
 
   font-size: 10px;
+  user-select: none;
 }
 
 a{
@@ -61,5 +62,9 @@ html{
 }
 
 .title.active{
+  color: deeppink;
+}
+
+a:hover{
   color: deeppink;
 }
