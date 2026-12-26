@@ -8,6 +8,12 @@ body{
   user-select: none;
 }
 
+html{
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
 a{
   color: black;
 }
@@ -43,9 +49,7 @@ a{
   gap: 50px;
 }
 
-html{
-  scroll-snap-type: y mandatory;
-}
+
 
 .italics{
   font-style: italic;
@@ -70,5 +74,21 @@ html{
 }
 
 a:hover{
+  color: deeppink;
+}
+
+.top{
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  /* right: 0; */
+  /* justify-self: right; */
+}
+
+.top p{
+  text-decoration: underline;
+}
+
+.top:hover{
   color: deeppink;
 }
