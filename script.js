@@ -228,7 +228,15 @@ const observer = new IntersectionObserver((entries) => {
 
 media.forEach((item) => observer.observe(item));
 
+titles.forEach((title) => {
+  title.addEventListener('click', (event) => {
+    const target = document.querySelector(`[data-project="${title.id}"]`);
+    if (!target) return;
 
+    event.preventDefault(); // stops the Return to Library link from opening
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
 
 
 

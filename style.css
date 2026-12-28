@@ -37,6 +37,11 @@ a{
 .title{
   text-decoration: underline;
   color: black;
+  cursor: pointer;
+}
+
+.title:hover{
+  color: deeppink;
 }
 
 .container{
